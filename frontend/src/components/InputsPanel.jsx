@@ -1,1 +1,60 @@
-const CHOICES={sex:['Male','Female'],family_history:['Yes','No']};export default function InputsPanel({inputs,form,onChange,onCalculate,status}){return <section className="panel" id="inputs"><div className="section-head"><div><span className="eyebrow">01 / CLINICAL DATA</span><h2>Patient Inputs</h2><p>Review imported sample values and override fields for calculation.</p></div><span className="tag">Sample data</span></div><div className="table-scroll"><table><thead><tr><th>Clinical field</th><th>Loaded value</th><th>Manual override</th></tr></thead><tbody>{inputs.map(row=><tr key={row.key}><td><label htmlFor={'input-'+row.key}>{row.label}</label></td><td><span className="loaded">{row.value??'Not available'}</span></td><td>{CHOICES[row.key]?<select id={'input-'+row.key} value={form[row.key]??''} onChange={e=>onChange(row.key,e.target.value)}><option value="">Use loaded value</option>{CHOICES[row.key].map(v=><option key={v} value={v}>{v}</option>)}</select>:<input id={'input-'+row.key} type="number" step="any" placeholder="Use loaded value" value={form[row.key]??''} onChange={e=>onChange(row.key,e.target.value)}/>}</td></tr>)}</tbody></table></div><div className="panel-footer"><span>FHIR import is not enabled in the current API.</span><button className="primary" disabled={status==='loading'} onClick={onCalculate}>{status==='loading'?'Calculating…':'Calculate risk →'}</button></div>{status==='error'&&<p className="error">Risk calculation failed. Check the FastAPI server and /api/risk endpoint.</p>}</section>}
+export default function InputsPanel({ inputs, form, onChange, onCalculate, status }) {
+  const isCalculating = status === 'loading'
+
+  return (
+    <section className="panel" id="inputs">
+      <div className="section-head">
+        <div>
+          <span className="eyebrow">01 / CLINICAL DATA</span>
+          <h2>Patient Inputs</h2>
+          <p>Review imported sample values and override fields for calculation.</p>
+        </div>
+        <span className="tag">Sample data</span>
+      </div>
+      <div className="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Clinical field</th><th>Loaded value</th><th>Manual override</th></tr>
+          </thead>
+          <tbody>
+            {inputs.map(row => {
+              const id = 'input-' + row.key
+              const fieldProps = {
+                id,
+                value: form[row.key] ?? '',
+                disabled: isCalculating,
+                onChange: event => onChange(row.key, event.target.value),
+              }
+
+              return (
+                <tr key={row.key}>
+                  <td><label htmlFor={id}>{row.label}</label></td>
+                  <td><span className="loaded">{row.value ?? 'Not available'}</span></td>
+                  <td>
+                    {row.options ? (
+                      <select {...fieldProps}>
+                        <option value="">{row.value == null ? 'Select an answer' : 'Use loaded value'}</option>
+                        {row.options.map(value => <option key={value} value={value}>{value}</option>)}
+                      </select>
+                    ) : (
+                      <input {...fieldProps} type="number" step="any" placeholder="Use loaded value" />
+                    )}
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="panel-footer">
+        <span>FHIR import is not enabled in the current API.</span>
+        <button className="primary" disabled={isCalculating} onClick={onCalculate}>
+          {isCalculating ? 'Calculating…' : 'Calculate risk →'}
+        </button>
+      </div>
+      {status === 'error' && (
+        <p className="error" role="alert">Risk calculation failed. Check the FastAPI server and /api/risk endpoint.</p>
+      )}
+    </section>
+  )
+}
