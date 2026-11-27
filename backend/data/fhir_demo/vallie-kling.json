@@ -1,0 +1,327 @@
+{
+  "resourceType": "Bundle",
+  "meta": {
+    "source": "https://synthetichealth.github.io/downloads.html"
+  },
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:4f85a662-02cf-46e4-7f84-3c6838f2b51b",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "4f85a662-02cf-46e4-7f84-3c6838f2b51b",
+        "name": [
+          {
+            "use": "official",
+            "family": "Kling921",
+            "given": [
+              "Vallie201",
+              "Nancy265"
+            ],
+            "prefix": [
+              "Ms."
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1971-10-31"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4f85a662-02cf-46e4-fbb8-a4ef6d78d2e6",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "4f85a662-02cf-46e4-fbb8-a4ef6d78d2e6",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB"
+        },
+        "subject": {
+          "reference": "urn:uuid:4f85a662-02cf-46e4-7f84-3c6838f2b51b",
+          "display": "Ms. Vallie201 Nancy265 Kling921"
+        },
+        "period": {
+          "start": "2026-10-31T16:52:04+00:00",
+          "end": "2026-10-31T17:33:49+00:00"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4f85a662-02cf-46e4-d1c9-fec33aa71794",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "4f85a662-02cf-46e4-d1c9-fec33aa71794",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed"
+            }
+          ]
+        },
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+                "code": "encounter-diagnosis",
+                "display": "Encounter Diagnosis"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59621000",
+              "display": "Essential hypertension (disorder)"
+            }
+          ],
+          "text": "Essential hypertension (disorder)"
+        },
+        "subject": {
+          "reference": "urn:uuid:4f85a662-02cf-46e4-7f84-3c6838f2b51b"
+        },
+        "onsetDateTime": "2026-01-11T16:21:06+00:00",
+        "recordedDate": "2026-01-11T16:21:06+00:00"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4f85a662-02cf-46e4-00b7-2e9fc6cd4561",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "4f85a662-02cf-46e4-00b7-2e9fc6cd4561",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "39156-5",
+              "display": "Body mass index (BMI) [Ratio]"
+            }
+          ],
+          "text": "Body mass index (BMI) [Ratio]"
+        },
+        "subject": {
+          "reference": "urn:uuid:4f85a662-02cf-46e4-7f84-3c6838f2b51b"
+        },
+        "effectiveDateTime": "2026-01-11T16:21:06+00:00",
+        "valueQuantity": {
+          "value": 27.93,
+          "unit": "kg/m2",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg/m2"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4f85a662-02cf-46e4-aa8b-20ab8da7b037",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "4f85a662-02cf-46e4-aa8b-20ab8da7b037",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2571-8",
+              "display": "Triglyceride [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Triglyceride [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "urn:uuid:4f85a662-02cf-46e4-7f84-3c6838f2b51b"
+        },
+        "effectiveDateTime": "2026-01-11T16:21:06+00:00",
+        "valueQuantity": {
+          "value": 142.16,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4f85a662-02cf-46e4-77af-a40820711db3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "4f85a662-02cf-46e4-77af-a40820711db3",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2085-9",
+              "display": "Cholesterol in HDL [Mass/volume] in Serum or Plasma"
+            }
+          ],
+          "text": "Cholesterol in HDL [Mass/volume] in Serum or Plasma"
+        },
+        "subject": {
+          "reference": "urn:uuid:4f85a662-02cf-46e4-7f84-3c6838f2b51b"
+        },
+        "effectiveDateTime": "2026-01-11T16:21:06+00:00",
+        "valueQuantity": {
+          "value": 61.69,
+          "unit": "mg/dL",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg/dL"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4f85a662-02cf-46e4-b421-9b449a5bb53c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "4f85a662-02cf-46e4-b421-9b449a5bb53c",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "4548-4",
+              "display": "Hemoglobin A1c/Hemoglobin.total in Blood"
+            }
+          ],
+          "text": "Hemoglobin A1c/Hemoglobin.total in Blood"
+        },
+        "subject": {
+          "reference": "urn:uuid:4f85a662-02cf-46e4-7f84-3c6838f2b51b"
+        },
+        "effectiveDateTime": "2026-01-18T16:21:06+00:00",
+        "valueQuantity": {
+          "value": 6.02,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4f85a662-02cf-46e4-9900-cd34f76a4e79",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "4f85a662-02cf-46e4-9900-cd34f76a4e79",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure panel with all children optional"
+        },
+        "subject": {
+          "reference": "urn:uuid:4f85a662-02cf-46e4-7f84-3c6838f2b51b"
+        },
+        "effectiveDateTime": "2026-06-10T16:21:06+00:00",
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic Blood Pressure"
+                }
+              ],
+              "text": "Diastolic Blood Pressure"
+            },
+            "valueQuantity": {
+              "value": 100,
+              "unit": "mm[Hg]",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic Blood Pressure"
+                }
+              ],
+              "text": "Systolic Blood Pressure"
+            },
+            "valueQuantity": {
+              "value": 125,
+              "unit": "mm[Hg]",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

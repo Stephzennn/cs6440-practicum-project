@@ -1,4 +1,4 @@
-"""Read patient records from local Synthea FHIR R4 bundles."""
+"""Read Synthea FHIR R4 records from the local dataset or the bundled demo."""
 
 import json
 import logging
@@ -10,6 +10,7 @@ from data import DATA_DIR
 
 
 FHIR_DATA_DIR = DATA_DIR / "fhir"
+FHIR_DEMO_DIR = DATA_DIR.parent / "fhir_demo"
 LOINC = "http://loinc.org"
 SNOMED = "http://snomed.info/sct"
 FINAL_STATUSES = {"final", "amended", "corrected"}
@@ -53,7 +54,7 @@ def _patient_summary(patient):
     }
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=2)
 def _patient_index(files):
     # Cache patient summaries and paths. The full bundles are read one at a time.
     index = {}
@@ -71,8 +72,12 @@ def _patient_index(files):
 
 
 def _index():
-    files = tuple((path, path.stat().st_mtime_ns) for path in sorted(FHIR_DATA_DIR.glob("*.json")))
-    return _patient_index(files)
+    for directory in (FHIR_DATA_DIR, FHIR_DEMO_DIR):
+        files = tuple((path, path.stat().st_mtime_ns) for path in sorted(directory.glob("*.json")))
+        index = _patient_index(files)
+        if index:
+            return index
+    return {}
 
 
 def list_patients():
