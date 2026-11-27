@@ -14,6 +14,4 @@ def health():
     }
 
 
-# Add your endpoints below
-     # at the top, with the other imports
 app.include_router(risk.router)   
