@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import RiskCard from './RiskCard.jsx'
 import ModelSelector from './ModelSelector.jsx'
-import CombinedEstimate from './CombinedEstimate.jsx'
 
 export default function RiskResults({ models, results, status }) {
   const [selected, setSelected] = useState(['qdiabetes_b', 'framingham', 'ada'])
@@ -29,7 +28,6 @@ export default function RiskResults({ models, results, status }) {
         ))}
       </div>
       {selected.length === 0 && <p className="empty">Select a model to see its result.</p>}
-      <CombinedEstimate />
       <p className="disclaimer">Clinical decision support only. Model applicability and input validity must be checked before use in patient care.</p>
     </section>
   )

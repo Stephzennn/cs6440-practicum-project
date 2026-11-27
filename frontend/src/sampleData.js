@@ -1,4 +1,4 @@
-// Hard-coded sample values (replace with apiGet calls later)
+// Fallback demo record when no FHIR patient is selected.
 export const patient = { name: 'Rick Sanchez', age: 54, sex: 'Male', dob: '03/14/1972', mrn: '4827193' }
 
 const yesNo = ['Yes', 'No']

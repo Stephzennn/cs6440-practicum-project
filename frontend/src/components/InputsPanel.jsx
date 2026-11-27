@@ -1,4 +1,4 @@
-export default function InputsPanel({ inputs, form, onChange, onCalculate, status }) {
+export default function InputsPanel({ inputs, form, onChange, onCalculate, status, fromFhir }) {
   const isCalculating = status === 'loading'
 
   return (
@@ -7,9 +7,9 @@ export default function InputsPanel({ inputs, form, onChange, onCalculate, statu
         <div>
           <span className="eyebrow">01 / CLINICAL DATA</span>
           <h2>Patient Inputs</h2>
-          <p>Review imported sample values and override fields for calculation.</p>
+          <p>Review loaded values and complete any missing inputs.</p>
         </div>
-        <span className="tag">Sample data</span>
+        <span className="tag">{fromFhir ? 'Synthea FHIR' : 'Sample data'}</span>
       </div>
       <div className="table-scroll">
         <table>
@@ -29,7 +29,10 @@ export default function InputsPanel({ inputs, form, onChange, onCalculate, statu
               return (
                 <tr key={row.key}>
                   <td><label htmlFor={id}>{row.label}</label></td>
-                  <td><span className="loaded">{row.value ?? 'Not available'}</span></td>
+                  <td>
+                    <span className="loaded">{row.value ?? 'Not available'}</span>
+                    {row.date && <small className="loaded-date">{row.date}</small>}
+                  </td>
                   <td>
                     {row.options ? (
                       <select {...fieldProps}>
@@ -37,7 +40,12 @@ export default function InputsPanel({ inputs, form, onChange, onCalculate, statu
                         {row.options.map(value => <option key={value} value={value}>{value}</option>)}
                       </select>
                     ) : (
-                      <input {...fieldProps} type="number" step="any" placeholder="Use loaded value" />
+                      <input
+                        {...fieldProps}
+                        type="number"
+                        step="any"
+                        placeholder={row.value == null ? 'Enter value' : 'Use loaded value'}
+                      />
                     )}
                   </td>
                 </tr>
@@ -47,7 +55,7 @@ export default function InputsPanel({ inputs, form, onChange, onCalculate, statu
         </table>
       </div>
       <div className="panel-footer">
-        <span>FHIR import is not enabled in the current API.</span>
+        <span>{fromFhir ? 'Enter a documented fasting glucose result when missing.' : 'Using the demo patient record.'}</span>
         <button className="primary" disabled={isCalculating} onClick={onCalculate}>
           {isCalculating ? 'Calculating…' : 'Calculate risk →'}
         </button>

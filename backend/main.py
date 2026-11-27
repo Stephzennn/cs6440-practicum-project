@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routers import risk     
+from routers import fhir, risk
 from data import DATA_DIR
 
 app = FastAPI()
@@ -14,4 +14,5 @@ def health():
     }
 
 
-app.include_router(risk.router)   
+app.include_router(risk.router)
+app.include_router(fhir.router)
