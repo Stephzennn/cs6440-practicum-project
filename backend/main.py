@@ -7,6 +7,7 @@ from routers import risk
 from data import (
     DATA_DIR,
     patient_index,
+    get_data_files,
     get_patients,
     get_patient_data,
     available_tables,
@@ -43,21 +44,28 @@ def root():
 
 @app.get("/api/health")
 def health():
-    json_files = list(DATA_DIR.glob("*.json"))
-    recursive_files = list(DATA_DIR.rglob("*.json"))
+
+    json_files = get_data_files()
     patients = patient_index()
 
     return {
         "status": "ok",
-        "data_format": "FHIR JSON",
+        "data_format": "FHIR JSON / GZIP",
         "directory_exists": DATA_DIR.exists(),
         "is_directory": DATA_DIR.is_dir(),
-        "recursive_json_count": len(recursive_files),
         "synthea_data_found": len(patients) > 0,
         "json_file_count": len(json_files),
-        "patient_count": len(patients)
+        "compressed_file_count": len(
+            list(DATA_DIR.glob("*.json.gz"))
+        ),
+        "patient_count": len(patients),
+        "dataset_size_mb": round(
+            sum(
+                path.stat().st_size
+                for path in json_files
+            ) / (1024 * 1024), 2
+        )
     }
-
 
 @app.get("/api/patients")
 def patients(
