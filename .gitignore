@@ -22,3 +22,23 @@ backend/data/synthea/
 .vscode/
 .idea/
 .DS_Store
+
+# Backup and temporary files
+*.backup
+*.save
+*TAB
+
+# Dependencies
+node_modules/
+
+# Python environments
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.local
+
+# macOS
+.DS_Store

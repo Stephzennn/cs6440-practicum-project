@@ -15,3 +15,15 @@ export async function apiPost(path, body) {
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`)
   return res.json()
 }
+
+export const getPatients = (offset = 0, limit = 50) =>
+  apiGet(`/patients?offset=${offset}&limit=${limit}`);
+
+export const getPatientDetails = (patientId) =>
+  apiGet(`/patients/${encodeURIComponent(patientId)}`);
+
+export const getTables = () =>
+  apiGet('/tables');
+
+export const getTableData = (table, offset = 0, limit = 50) =>
+  apiGet(`/tables/${encodeURIComponent(table)}?offset=${offset}&limit=${limit}`);

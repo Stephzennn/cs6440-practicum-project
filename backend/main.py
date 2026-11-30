@@ -1,17 +1,95 @@
-from fastapi import FastAPI
-from routers import risk     
-from data import DATA_DIR
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI()
+from routers import risk
+
+from data import (
+    DATA_DIR,
+    patient_index,
+    get_patients,
+    get_patient_data,
+    available_tables,
+    get_table_data
+)
+
+app = FastAPI(
+    title="DiabetesCare API",
+    version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 
 
-# All routes must start with /api
-@app.get("/api/health")
-def health():
+@app.get("/")
+def root():
     return {
-        "status": "ok",
-        "synthea_data_found": (DATA_DIR / "patients.csv").exists(),
+        "application": "DiabetesCare",
+        "status": "running"
     }
 
 
-app.include_router(risk.router)   
+@app.get("/api/health")
+def health():
+    json_files = list(DATA_DIR.glob("*.json"))
+    patients = patient_index()
+
+    return {
+        "status": "ok",
+        "data_format": "FHIR JSON",
+        "synthea_data_found": len(patients) > 0,
+        "json_file_count": len(json_files),
+        "patient_count": len(patients)
+    }
+
+
+@app.get("/api/patients")
+def patients(
+    offset: int = Query(0, ge=0),
+    limit: int = Query(50, ge=1, le=500)
+):
+    return get_patients(offset, limit)
+
+
+@app.get("/api/patients/{patient_id}")
+def patient_details(patient_id: str):
+    data = get_patient_data(patient_id)
+
+    if data is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Patient not found"
+        )
+
+    return data
+
+
+@app.get("/api/tables")
+def tables():
+    return {
+        "tables": available_tables()
+    }
+
+
+@app.get("/api/tables/{table_name}")
+def table_details(
+    table_name: str,
+    offset: int = Query(0, ge=0),
+    limit: int = Query(50, ge=1, le=500)
+):
+    return get_table_data(
+        table_name,
+        offset,
+        limit
+    )
+
+
+app.include_router(risk.router)
