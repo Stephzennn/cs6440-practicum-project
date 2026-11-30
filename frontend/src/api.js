@@ -1,29 +1,43 @@
-// Call the backend: apiGet('/health') -> GET /api/health
+const API_BASE = (
+  import.meta.env.VITE_API_URL || ''
+).replace(/\/+$/, '')
+
 export async function apiGet(path) {
-  const res = await fetch(`/api${path}`)
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`)
+  const res = await fetch(`${API_BASE}/api${path}`)
+
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText}`)
+  }
+
   return res.json()
 }
 
-// Send JSON to the backend: apiPost('/risk', data) -> POST /api/risk
 export async function apiPost(path, body) {
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}/api${path}`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+    },
     body: JSON.stringify(body),
   })
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`)
+
+  if (!res.ok) {
+    throw new Error(`${res.status} ${res.statusText}`)
+  }
+
   return res.json()
 }
 
 export const getPatients = (offset = 0, limit = 50) =>
-  apiGet(`/patients?offset=${offset}&limit=${limit}`);
+  apiGet(`/patients?offset=${offset}&limit=${limit}`)
 
 export const getPatientDetails = (patientId) =>
-  apiGet(`/patients/${encodeURIComponent(patientId)}`);
+  apiGet(`/patients/${encodeURIComponent(patientId)}`)
 
 export const getTables = () =>
-  apiGet('/tables');
+  apiGet('/tables')
 
 export const getTableData = (table, offset = 0, limit = 50) =>
-  apiGet(`/tables/${encodeURIComponent(table)}?offset=${offset}&limit=${limit}`);
+  apiGet(
+    `/tables/${encodeURIComponent(table)}?offset=${offset}&limit=${limit}`
+  )
