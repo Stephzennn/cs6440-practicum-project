@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -31,6 +32,7 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+
 @app.get("/")
 def root():
     return {
@@ -42,11 +44,15 @@ def root():
 @app.get("/api/health")
 def health():
     json_files = list(DATA_DIR.glob("*.json"))
+    recursive_files = list(DATA_DIR.rglob("*.json"))
     patients = patient_index()
 
     return {
         "status": "ok",
         "data_format": "FHIR JSON",
+        "directory_exists": DATA_DIR.exists(),
+        "is_directory": DATA_DIR.is_dir(),
+        "recursive_json_count": len(recursive_files),
         "synthea_data_found": len(patients) > 0,
         "json_file_count": len(json_files),
         "patient_count": len(patients)

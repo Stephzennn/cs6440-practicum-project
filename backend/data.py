@@ -3,7 +3,8 @@ from functools import lru_cache
 import json
 import logging
 
-DATA_DIR = Path(__file__).parent / "data" / "synthea"
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data" / "synthea"
 
 logger = logging.getLogger(__name__)
 
